@@ -1,0 +1,33 @@
+{
+  "family": "kj-__SERVICE__",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "__MEMORY__",
+  "runtimePlatform": { "cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX" },
+  "executionRoleArn": "arn:aws:iam::__ACCOUNT_ID__:role/kj-ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::__ACCOUNT_ID__:role/kj-__SERVICE__-task-role",
+  "containerDefinitions": [
+    {
+      "name": "__SERVICE__",
+      "image": "__ACCOUNT_ID__.dkr.ecr.__REGION__.amazonaws.com/kj-__SERVICE__:latest",
+      "essential": true,
+      "portMappings": [{ "containerPort": __PORT__, "hostPort": __PORT__, "protocol": "tcp" }],
+      "environment": [
+        { "name": "PORT", "value": "__PORT__" },
+        { "name": "DB_ENGINE", "value": "dynamodb" },
+        { "name": "DYNAMODB_TABLE", "value": "__TABLE__" },
+        { "name": "AWS_REGION", "value": "__REGION__" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/kj-__SERVICE__",
+          "awslogs-region": "__REGION__",
+          "awslogs-stream-prefix": "ecs",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}
