@@ -1,0 +1,11 @@
+# Katalina Jaramillo - no subir credenciales ni datos locales
+.env
+*.env
+.aws/
+credentials
+*.pem
+*.db
+node_modules/
+target/
+__pycache__/
+aws/generated/
