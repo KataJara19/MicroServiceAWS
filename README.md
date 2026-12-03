@@ -77,6 +77,8 @@ La API es una sola. La base de datos se elige con la variable de entorno `DB_ENG
 
 | API | Método y ruta | Descripción |
 |---|---|---|
+| Todas | `GET /docs` | Documentación interactiva (Swagger UI) para probar los endpoints desde el navegador |
+| Todas | `GET /openapi.json` | Especificación OpenAPI del servicio |
 | Todas | `GET /` · `GET /health` | Info del servicio (autora, lenguaje, motor de BD) y estado |
 | Users | `GET/POST /users` · `GET/PUT/DELETE /users/{id}` | CRUD de usuarios `{name, email}` |
 | Auth | `POST /auth/register` · `POST /auth/login` | Registro y login `{username, password}` → token |
@@ -121,6 +123,8 @@ Qué hace cada paso:
 4. **ECS** (`04`): crea el clúster `kj-microservicios-cluster` y el grupo de seguridad con los puertos 8000-8003 abiertos. Registra una definición de tarea por servicio, con `DB_ENGINE=dynamodb`, `DYNAMODB_TABLE`, `AWS_REGION` y `PORT`, y levanta 4 servicios Fargate con IP pública.
 
 Al final se imprimen las URLs, por ejemplo `users-api http://3.85.x.x:8000`.
+
+> **Nota CloudShell:** el espacio para Docker es limitado, por eso `02-ecr-push.sh` limpia las imágenes después de subir cada una. Si la imagen de Java no alcanza a compilar con Maven dentro de Docker, se puede compilar el JAR fuera de Docker (`mvn package` en `auth-api/`) y construir solo la etapa final del Dockerfile con ese JAR.
 
 > En AWS no se usan llaves de acceso dentro de los contenedores. El SDK de cada lenguaje toma credenciales temporales del **rol de tarea** de ECS. No hay credenciales en el repositorio (`.gitignore` excluye `.env`, `.aws/`, `*.pem`).
 

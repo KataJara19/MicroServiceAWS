@@ -2,7 +2,7 @@
 FROM golang:1.24-alpine AS build
 WORKDIR /src
 COPY go.mod ./
-COPY main.go ./
+COPY main.go openapi.json ./
 # go mod tidy descarga las dependencias y genera go.sum dentro de la imagen
 RUN go mod tidy && CGO_ENABLED=0 go build -ldflags="-s -w" -o /orders-api .
 

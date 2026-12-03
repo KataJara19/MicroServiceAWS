@@ -1,0 +1,245 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Products API",
+  "version": "2.0.0",
+  "description": "Microservicio en JavaScript (Node.js + Express) - Autora: Katalina Jaramillo. Puerto 8003. SQLite en local / DynamoDB en AWS (variable DB_ENGINE)."
+ },
+ "servers": [
+  {
+   "url": "/"
+  }
+ ],
+ "paths": {
+  "/": {
+   "get": {
+    "tags": [
+     "Servicio"
+    ],
+    "summary": "Información del servicio (autora, lenguaje, motor de BD)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "tags": [
+     "Servicio"
+    ],
+    "summary": "Estado",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/products": {
+   "get": {
+    "tags": [
+     "Products"
+    ],
+    "summary": "Listar products",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Product"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Products"
+    ],
+    "summary": "Crear product",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProductInput"
+       },
+       "example": {
+        "name": "Mouse inalámbrico",
+        "price": 25.5,
+        "stock": 40
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Creado",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Product"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Datos inválidos"
+     }
+    }
+   }
+  },
+  "/products/{id}": {
+   "get": {
+    "tags": [
+     "Products"
+    ],
+    "summary": "Obtener por id",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Product"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "No encontrado"
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "Products"
+    ],
+    "summary": "Actualizar",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProductInput"
+       },
+       "example": {
+        "name": "Mouse inalámbrico",
+        "price": 25.5,
+        "stock": 40
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Product"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "No encontrado"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Products"
+    ],
+    "summary": "Eliminar",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Eliminado"
+     },
+     "404": {
+      "description": "No encontrado"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "ProductInput": {
+    "type": "object",
+    "required": [
+     "name",
+     "price"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "price": {
+      "type": "number"
+     },
+     "stock": {
+      "type": "integer"
+     }
+    }
+   },
+   "Product": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "price": {
+      "type": "number"
+     },
+     "stock": {
+      "type": "integer"
+     },
+     "created_at": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

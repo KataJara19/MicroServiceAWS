@@ -1,0 +1,246 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Auth API",
+  "version": "2.0.0",
+  "description": "Microservicio en Java - Autora: Katalina Jaramillo. Puerto 8001. SQLite en local / DynamoDB en AWS (variable DB_ENGINE)."
+ },
+ "servers": [
+  {
+   "url": "/"
+  }
+ ],
+ "paths": {
+  "/": {
+   "get": {
+    "tags": [
+     "Servicio"
+    ],
+    "summary": "Información del servicio (autora, lenguaje, motor de BD)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "tags": [
+     "Servicio"
+    ],
+    "summary": "Estado",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/auth/register": {
+   "post": {
+    "tags": [
+     "Auth"
+    ],
+    "summary": "Registrar usuario",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Credentials"
+       },
+       "example": {
+        "username": "katalina",
+        "password": "Kata2026"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Registrado"
+     },
+     "409": {
+      "description": "Ya existe"
+     }
+    }
+   }
+  },
+  "/auth/login": {
+   "post": {
+    "tags": [
+     "Auth"
+    ],
+    "summary": "Login (devuelve token)",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Credentials"
+       },
+       "example": {
+        "username": "katalina",
+        "password": "Kata2026"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Token"
+     },
+     "401": {
+      "description": "Credenciales inválidas"
+     }
+    }
+   }
+  },
+  "/auth/verify": {
+   "get": {
+    "tags": [
+     "Auth"
+    ],
+    "summary": "Verificar token (botón Authorize)",
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Válido"
+     },
+     "401": {
+      "description": "Inválido"
+     }
+    }
+   }
+  },
+  "/auth/users": {
+   "get": {
+    "tags": [
+     "Cuentas"
+    ],
+    "summary": "Listar cuentas (sin contraseñas)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/auth/users/{username}": {
+   "get": {
+    "tags": [
+     "Cuentas"
+    ],
+    "summary": "Obtener cuenta",
+    "parameters": [
+     {
+      "name": "username",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "404": {
+      "description": "No encontrado"
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "Cuentas"
+    ],
+    "summary": "Cambiar contraseña",
+    "parameters": [
+     {
+      "name": "username",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "password": {
+          "type": "string"
+         }
+        }
+       },
+       "example": {
+        "password": "NuevaClave2026"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Cuentas"
+    ],
+    "summary": "Eliminar cuenta",
+    "parameters": [
+     {
+      "name": "username",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Eliminado"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Credentials": {
+    "type": "object",
+    "required": [
+     "username",
+     "password"
+    ],
+    "properties": {
+     "username": {
+      "type": "string"
+     },
+     "password": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "securitySchemes": {
+   "bearerAuth": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ }
+}

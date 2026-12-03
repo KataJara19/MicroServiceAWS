@@ -128,6 +128,24 @@ def build_repo():
 app = Flask(__name__)
 repo = build_repo()
 
+DOCS_HTML = """<!doctype html><html><head><meta charset="utf-8"><title>Users API - Docs</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css"></head>
+<body><div id="swagger-ui"></div>
+<script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+<script>SwaggerUIBundle({url: '/openapi.json', dom_id: '#swagger-ui'});</script></body></html>"""
+OPENAPI_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "openapi.json")
+
+
+@app.get("/docs")
+def docs():
+    return DOCS_HTML, 200, {"Content-Type": "text/html; charset=utf-8"}
+
+
+@app.get("/openapi.json")
+def openapi():
+    with open(OPENAPI_PATH, encoding="utf-8") as f:
+        return f.read(), 200, {"Content-Type": "application/json; charset=utf-8"}
+
 
 @app.get("/")
 def info():

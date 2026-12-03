@@ -71,6 +71,18 @@ public class AuthApi {
         if (path.isEmpty()) path = "/";
         int status = 500;
         try {
+            if (method.equals("GET") && path.equals("/docs")) {
+                status = 200;
+                sendRaw(ex, 200, "text/html; charset=utf-8", DOCS_HTML.getBytes(StandardCharsets.UTF_8));
+                return;
+            }
+            if (method.equals("GET") && path.equals("/openapi.json")) {
+                status = 200;
+                try (var in = AuthApi.class.getResourceAsStream("/openapi.json")) {
+                    sendRaw(ex, 200, "application/json; charset=utf-8", in.readAllBytes());
+                }
+                return;
+            }
             Object[] r = route(method, path, ex);
             status = (int) r[0];
             send(ex, status, r[1]);
@@ -187,9 +199,18 @@ public class AuthApi {
         return (o.has(k) && !o.get(k).isJsonNull()) ? o.get(k).getAsString() : null;
     }
 
+    static final String DOCS_HTML = "<!doctype html><html><head><meta charset=\"utf-8\"><title>Auth API - Docs</title>"
+            + "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css\"></head>"
+            + "<body><div id=\"swagger-ui\"></div>"
+            + "<script src=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js\"></script>"
+            + "<script>SwaggerUIBundle({url: '/openapi.json', dom_id: '#swagger-ui'});</script></body></html>";
+
     static void send(HttpExchange ex, int status, Object payload) throws IOException {
-        byte[] bytes = GSON.toJson(payload).getBytes(StandardCharsets.UTF_8);
-        ex.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
+        sendRaw(ex, status, "application/json; charset=utf-8", GSON.toJson(payload).getBytes(StandardCharsets.UTF_8));
+    }
+
+    static void sendRaw(HttpExchange ex, int status, String type, byte[] bytes) throws IOException {
+        ex.getResponseHeaders().set("Content-Type", type);
         ex.sendResponseHeaders(status, bytes.length);
         try (OutputStream os = ex.getResponseBody()) {
             os.write(bytes);

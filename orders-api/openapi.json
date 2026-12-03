@@ -1,0 +1,262 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Orders API",
+  "version": "2.0.0",
+  "description": "Microservicio en Go - Autora: Katalina Jaramillo. Puerto 8002. SQLite en local / DynamoDB en AWS (variable DB_ENGINE)."
+ },
+ "servers": [
+  {
+   "url": "/"
+  }
+ ],
+ "paths": {
+  "/": {
+   "get": {
+    "tags": [
+     "Servicio"
+    ],
+    "summary": "Información del servicio (autora, lenguaje, motor de BD)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "tags": [
+     "Servicio"
+    ],
+    "summary": "Estado",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/orders": {
+   "get": {
+    "tags": [
+     "Orders"
+    ],
+    "summary": "Listar orders",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Order"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Orders"
+    ],
+    "summary": "Crear order",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrderInput"
+       },
+       "example": {
+        "user_id": "id-del-usuario",
+        "product": "Laptop",
+        "quantity": 2,
+        "total": 1799.8,
+        "status": "pendiente"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Creado",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Order"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Datos inválidos"
+     }
+    }
+   }
+  },
+  "/orders/{id}": {
+   "get": {
+    "tags": [
+     "Orders"
+    ],
+    "summary": "Obtener por id",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Order"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "No encontrado"
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "Orders"
+    ],
+    "summary": "Actualizar",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrderInput"
+       },
+       "example": {
+        "user_id": "id-del-usuario",
+        "product": "Laptop",
+        "quantity": 2,
+        "total": 1799.8,
+        "status": "pendiente"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Order"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "No encontrado"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Orders"
+    ],
+    "summary": "Eliminar",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Eliminado"
+     },
+     "404": {
+      "description": "No encontrado"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "OrderInput": {
+    "type": "object",
+    "required": [
+     "user_id",
+     "product",
+     "quantity"
+    ],
+    "properties": {
+     "user_id": {
+      "type": "string"
+     },
+     "product": {
+      "type": "string"
+     },
+     "quantity": {
+      "type": "integer"
+     },
+     "total": {
+      "type": "number"
+     },
+     "status": {
+      "type": "string"
+     }
+    }
+   },
+   "Order": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "user_id": {
+      "type": "string"
+     },
+     "product": {
+      "type": "string"
+     },
+     "quantity": {
+      "type": "integer"
+     },
+     "total": {
+      "type": "number"
+     },
+     "status": {
+      "type": "string"
+     },
+     "created_at": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

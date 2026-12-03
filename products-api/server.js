@@ -87,7 +87,14 @@ const wrap = (fn) => (req, res) => fn(req, res).catch((e) => {
 app.get("/", (req, res) => res.json({
   service: SERVICE, author: AUTHOR, language: "JavaScript", db_engine: DB_ENGINE, status: "ok",
 }));
-app.get("/health", (req, res) => res.json({ status: "ok", service: SERVICE }));
+const DOCS_HTML = `<!doctype html><html><head><meta charset="utf-8"><title>Products API - Docs</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css"></head>
+<body><div id="swagger-ui"></div>
+<script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+<script>SwaggerUIBundle({url: '/openapi.json', dom_id: '#swagger-ui'});</script></body></html>`;
+app.get("/docs", (req, res) => res.type("html").send(DOCS_HTML));
+app.get("/openapi.json", (req, res) => res.sendFile(path.join(__dirname, "openapi.json")));
+app.get("/health",(req, res) => res.json({ status: "ok", service: SERVICE }));
 
 app.get("/products", wrap(async (req, res) => res.json(await repo.list())));
 

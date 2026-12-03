@@ -1,0 +1,237 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Users API",
+  "version": "2.0.0",
+  "description": "Microservicio en Python (Flask) - Autora: Katalina Jaramillo. Puerto 8000. SQLite en local / DynamoDB en AWS (variable DB_ENGINE)."
+ },
+ "servers": [
+  {
+   "url": "/"
+  }
+ ],
+ "paths": {
+  "/": {
+   "get": {
+    "tags": [
+     "Servicio"
+    ],
+    "summary": "Información del servicio (autora, lenguaje, motor de BD)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "tags": [
+     "Servicio"
+    ],
+    "summary": "Estado",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/users": {
+   "get": {
+    "tags": [
+     "Users"
+    ],
+    "summary": "Listar users",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/User"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Users"
+    ],
+    "summary": "Crear user",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/UserInput"
+       },
+       "example": {
+        "name": "Katalina Jaramillo",
+        "email": "katalina@example.com"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Creado",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/User"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Datos inválidos"
+     }
+    }
+   }
+  },
+  "/users/{id}": {
+   "get": {
+    "tags": [
+     "Users"
+    ],
+    "summary": "Obtener por id",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/User"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "No encontrado"
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "Users"
+    ],
+    "summary": "Actualizar",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/UserInput"
+       },
+       "example": {
+        "name": "Katalina Jaramillo",
+        "email": "katalina@example.com"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/User"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "No encontrado"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Users"
+    ],
+    "summary": "Eliminar",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Eliminado"
+     },
+     "404": {
+      "description": "No encontrado"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "UserInput": {
+    "type": "object",
+    "required": [
+     "name",
+     "email"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "email": {
+      "type": "string"
+     }
+    }
+   },
+   "User": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "email": {
+      "type": "string"
+     },
+     "created_at": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}
